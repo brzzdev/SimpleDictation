@@ -5,12 +5,12 @@ A native Mac app that turns speech into text in whatever app is in front, built 
 ## Language
 
 **Dictation**:
-One go at speaking, from starting to the text being inserted, or to it being cancelled.
+One go at speaking, from starting until its text is inserted or copied, or until it is cancelled.
 _Avoid_: Recording, session, transcription
 
 **Transcript**:
 The words the speech model heard in a **Dictation**, before anything changes them.
-_Avoid_: Output, raw text, result
+_Avoid_: Output, raw text
 
 **Clean-Up**:
 A language model tidying a **Transcript** without changing what it says.
@@ -25,9 +25,9 @@ The small floating display shown during a **Dictation**.
 _Avoid_: HUD, indicator, overlay
 
 **Hold Shortcut**:
-The shortcut that runs a **Dictation** for as long as it is held down.
+The shortcut that starts a **Dictation** when pressed, and stops listening when released.
 _Avoid_: Push-to-talk
 
 **Toggle Shortcut**:
-The shortcut that starts a **Dictation** when pressed, and ends it when pressed again.
+The shortcut that starts a **Dictation** when pressed, and stops listening when pressed again.
 _Avoid_: Hands-free mode, lock
