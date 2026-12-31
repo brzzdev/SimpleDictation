@@ -10,7 +10,7 @@ _Avoid_: Recording, session, transcription
 
 **Transcript**:
 The words the speech model heard in a **Dictation**, before anything changes them.
-_Avoid_: Output, raw text
+_Avoid_: Output, raw text, result
 
 **Clean-Up**:
 A language model tidying a **Transcript** without changing what it says.
@@ -25,9 +25,9 @@ The small floating display shown during a **Dictation**.
 _Avoid_: HUD, indicator, overlay
 
 **Hold Shortcut**:
-The shortcut that starts a **Dictation** when pressed, and stops listening when released.
+The shortcut that starts a **Dictation** when pressed, and ends the speaking when released.
 _Avoid_: Push-to-talk
 
 **Toggle Shortcut**:
-The shortcut that starts a **Dictation** when pressed, and stops listening when pressed again.
+The shortcut that starts a **Dictation** when pressed, and ends the speaking when pressed again.
 _Avoid_: Hands-free mode, lock
