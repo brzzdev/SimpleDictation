@@ -1,0 +1,33 @@
+# SimpleDictation
+
+A native Mac app that turns speech into text in whatever app is in front, built to replace Handy for its owner.
+
+## Language
+
+**Dictation**:
+One go at speaking, from starting to the text being inserted, or to it being cancelled.
+_Avoid_: Recording, session, transcription
+
+**Transcript**:
+The words the speech model heard in a **Dictation**, before anything changes them.
+_Avoid_: Output, raw text, result
+
+**Clean-Up**:
+A language model tidying a **Transcript** without changing what it says.
+_Avoid_: Enhancement, post-processing, rewriting
+
+**Vocabulary**:
+The user's own list of names and terms that a **Dictation** should get right.
+_Avoid_: Custom words, dictionary
+
+**Pill**:
+The small floating display shown during a **Dictation**.
+_Avoid_: HUD, indicator, overlay
+
+**Hold Shortcut**:
+The shortcut that runs a **Dictation** for as long as it is held down.
+_Avoid_: Push-to-talk
+
+**Toggle Shortcut**:
+The shortcut that starts a **Dictation** when pressed, and ends it when pressed again.
+_Avoid_: Hands-free mode, lock
