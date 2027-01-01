@@ -8,6 +8,8 @@ CleanUpBench runs the Parakeet Transcript from the [speech bench](https://github
 - `results/` holds every output and timing. `results/scores.txt` is the scorer's report.
 - `codex-*` results came through the Codex CLI on a ChatGPT subscription. They show quality only: Codex adds about 5,000 tokens of its own, and its timing isn't the API's.
 - `results/codex-running/` holds the delays from `app_server.py`, with one Codex process kept running and one request at a time.
+- `results/tuning/` holds Apple's output for each earlier prompt, one run each. The Mac was busy, so ignore their times.
+- `sandbox-probe/` shows that a sandboxed program can't see or start an installed Codex. Build it with `swiftc`, embed `Info.plist`, and sign it with and without `probe.entitlements`.
 - `openai` mode calls the API directly. It was never run to completion, because the account had no credit.
 
 ```sh

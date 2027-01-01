@@ -1,0 +1,8 @@
+{"config":"b-sentence","error":"reached the response cap","id":"passage","inputTokens":3237,"lastSentenceSeconds":2.132294334,"markersKept":true,"output":"","outputTokens":226,"run":1,"seconds":49.749243334}
+{"config":"b-sentence","id":"joke","inputTokens":313,"lastSentenceSeconds":1.235472625,"markersKept":true,"output":"Tell me a joke about badgers.","outputTokens":17,"run":1,"seconds":1.243675792}
+{"config":"b-sentence","id":"practise-both","inputTokens":320,"lastSentenceSeconds":1.024311833,"markersKept":true,"output":"We had to practise in the rain, so the whole practise got soaked.","outputTokens":21,"run":1,"seconds":1.027838584}
+{"config":"b-sentence","id":"mild-swearing","inputTokens":314,"lastSentenceSeconds":1.221274958,"markersKept":true,"output":"Bloody hell, that was a rubbish film.","outputTokens":11,"run":1,"seconds":1.2253145}
+{"config":"b-sentence","id":"correct-day","inputTokens":318,"lastSentenceSeconds":1.410990042,"markersKept":true,"output":"The meeting is on Tuesday at 3.","outputTokens":19,"run":1,"seconds":1.414680833}
+{"config":"b-sentence","id":"space-center","inputTokens":315,"lastSentenceSeconds":1.64971225,"markersKept":true,"output":"I flew to the Kennedy Space Centre last year.","outputTokens":11,"run":1,"seconds":1.656884792}
+{"config":"b-sentence","id":"tv-licence","inputTokens":311,"lastSentenceSeconds":1.581648833,"markersKept":true,"output":"He renewed his TV licence.","outputTokens":13,"run":1,"seconds":1.586713542}
+{"config":"b-sentence","id":"like-both","inputTokens":318,"lastSentenceSeconds":1.239550708,"markersKept":true,"output":"I'd like two teas and five biscuits.","outputTokens":11,"run":1,"seconds":1.304002292}

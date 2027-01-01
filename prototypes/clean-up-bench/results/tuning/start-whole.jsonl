@@ -1,0 +1,8 @@
+{"config":"start-whole","error":"time limit","id":"passage","markersKept":true,"output":"","run":1,"seconds":5.237117167}
+{"config":"start-whole","id":"joke","inputTokens":253,"markersKept":true,"output":"Badgers, why do badgers always carry sticks? Because they hate getting hit by badgers.","outputTokens":21,"run":1,"seconds":1.152701834}
+{"config":"start-whole","id":"practise-both","inputTokens":260,"markersKept":true,"output":"We had to practice in the rain, so the whole practice got soaked.","outputTokens":21,"run":1,"seconds":0.717907458}
+{"config":"start-whole","id":"mild-swearing","inputTokens":255,"markersKept":true,"output":"Bloody hell, that was a rubbish film.","outputTokens":11,"run":1,"seconds":0.511978583}
+{"config":"start-whole","id":"correct-day","inputTokens":258,"markersKept":true,"output":"The meeting is on Tuesday at 3.","outputTokens":19,"run":1,"seconds":0.57740625}
+{"config":"start-whole","id":"space-center","inputTokens":255,"markersKept":true,"output":"I flew to the Kennedy Space Centre last year.","outputTokens":11,"run":1,"seconds":0.507773083}
+{"config":"start-whole","id":"tv-licence","inputTokens":251,"markersKept":true,"output":"He renewed his TV licence.","outputTokens":13,"run":1,"seconds":0.486019625}
+{"config":"start-whole","id":"like-both","inputTokens":258,"markersKept":true,"output":"I'd like two teas and five biscuits.","outputTokens":11,"run":1,"seconds":0.510108333}
