@@ -25,8 +25,8 @@ The user's own list of names and terms that a **Dictation** should get right.
 _Avoid_: Custom words, dictionary
 
 **Heard As**:
-A spelling the speech model writes by mistake for a name or term in the **Vocabulary**, added by the user so that it is always corrected.
-_Avoid_: Sounds like, alias, replacement
+A spelling the speech model writes instead of a name or term in the **Vocabulary**, added by the user so that it is always corrected.
+_Avoid_: Alias, replacement, sounds like
 
 **Pill**:
 The small floating display that shows how a **Dictation** is going, or why one couldn't start.
