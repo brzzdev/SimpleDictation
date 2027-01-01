@@ -1,0 +1,69 @@
+144 expected words, 156 spoken units
+
+cohere-verbatim: expected 52/144 = 36.1%, misheard 6/156 = 3.8% in 4 places, spelling 4/15
+  misheard: nguyen→nugent +postgres postgresql→ul deepl→dpl +to tuist→ist
+  spelling: colour→color, catalogue→catalog, cancelled→canceled, cheque→check, practise→practice, licence→license, center→centre, programme→program, jewellery→jewelry, colour→color, harbour→harbor
+
+cohere-clean: expected 49/144 = 34.0%, misheard 6/156 = 3.8% in 4 places, spelling 4/15
+  misheard: nguyen→nugent +postgres postgresql→ul deepl→dpl +to tuist→ist
+  spelling: colour→color, catalogue→catalog, cancelled→canceled, cheque→check, practise→practice, licence→license, center→centre, programme→program, jewellery→jewelry, colour→color, harbour→harbor
+
+nano-verbatim: expected 46/144 = 31.9%, misheard 6/156 = 3.8% in 4 places, spelling 4/15
+  misheard: nguyen→nugent +postgres postgresql→ul deepl→dpel +to tuist→us
+  spelling: colour→color, catalogue→catalog, cancelled→canceled, cheque→check, practise→practice, licence→license, center→centre, programme→program, jewellery→jewelry, colour→color, harbour→harbor
+
+nano-clean: expected 43/144 = 29.9%, misheard 6/156 = 3.8% in 4 places, spelling 4/15
+  misheard: nguyen→nugent +postgres postgresql→ul deepl→dpel +to tuist→us
+  spelling: colour→color, catalogue→catalog, cancelled→canceled, cheque→check, practise→practice, licence→license, center→centre, programme→program, jewellery→jewelry, colour→color, harbour→harbor
+
+qwen3: expected 52/144 = 36.1%, misheard 12/156 = 7.7% in 5 places, spelling 10/15
+  misheard: siobhan→shivan nguyen→nukan +slash <tackle>→tag deepl→dpel +toest +version +four +point tuist→one version→point <version>→three
+  spelling: cheque→check, practise→practice, licence→license, color→colour, center→centre
+
+qwen3-vocabulary: expected 56/144 = 38.9%, misheard 10/156 = 6.4% in 4 places, spelling 6/15
+  misheard: siobhan→shivan nguyen→nugin deepl→deepal +toest +version +four +point tuist→one version→point <version>→three
+  spelling: colour→color, catalogue→catalog, cheque→check, practise→practice, licence→license, programme→program, jewellery→jewelry, colour→color, harbour→harbor
+
+qwen3-vocabulary-british: expected 57/144 = 39.6%, misheard 10/156 = 6.4% in 4 places, spelling 7/15
+  misheard: siobhan→shivan nguyen→nugin deepl→deepal +toest +version +four +point tuist→one version→point <version>→three
+  spelling: catalogue→catalog, cheque→check, practise→practice, licence→license, color→colour, center→centre, programme→program, colour→color
+
+parakeet: expected 35/144 = 24.3%, misheard 6/156 = 3.8% in 4 places, spelling 9/15
+  misheard: nguyen→newgin +postgres postgresql→ul deepl→depel +2 tuist→is
+  spelling: cheque→check, practise→practice, licence→license, color→colour, center→centre, programme→program
+
+parakeet-vocabulary: expected 35/144 = 24.3%, misheard 6/156 = 3.8% in 4 places, spelling 9/15
+  misheard: nguyen→newgin +postgres postgresql→ul deepl→depel +2 tuist→is
+  spelling: cheque→check, practise→practice, licence→license, color→colour, center→centre, programme→program
+
+apple-dictation: expected 39/144 = 27.1%, misheard 18/156 = 11.5% in 12 places, spelling 7/15
+  misheard: nguyen→newkin grey→great over→of -had an→didn't -of handy→andy +post postgresql→ul json→jason deepl→deep bug→book +full +ground <foreground>→color -tuist +4.1 <version>→2.3
+  spelling: grey→?, cheque→check, practise→practice, licence→license, color→colour, center→centre, programme→program, jewellery→jewelry
+
+apple-dictation-vocabulary: expected 39/144 = 27.1%, misheard 18/156 = 11.5% in 11 places, spelling 7/15
+  misheard: nguyen→newkin grey→great over→of -had an→didn't -of handy→andy +post postgresql→ul json→jason deepl→deep bug→book +full +ground <foreground>→color to→version version→4.1 <version>→2.3
+  spelling: grey→?, cheque→check, practise→practice, licence→license, color→colour, center→centre, programme→program, jewellery→jewelry
+
+apple-speech: expected 38/144 = 26.4%, misheard 9/156 = 5.8% in 6 places, spelling 9/15
+  misheard: nguyen→newgan grey→great +postgress postgresql→ul json→jason deepl→dpl bug→book +to tuist→us
+  spelling: grey→?, cheque→check, practise→practice, licence→license, color→colour, center→centre
+
+apple-speech-vocabulary: expected 38/144 = 26.4%, misheard 9/156 = 5.8% in 6 places, spelling 9/15
+  misheard: nguyen→newgan grey→great +postgress postgresql→ul json→jason deepl→dpl bug→book +to tuist→us
+  spelling: grey→?, cheque→check, practise→practice, licence→license, color→colour, center→centre
+
+apple-dictation-live: expected 39/144 = 27.1%, misheard 18/156 = 11.5% in 11 places, spelling 7/15
+  misheard: nguyen→newkin grey→great over→of -had an→didn't -of handy→andy +post postgresql→ul json→jason deepl→deep bug→book +full +ground <foreground>→color to→version version→4.1 <version>→2.3
+  spelling: grey→?, cheque→check, practise→practice, licence→license, color→colour, center→centre, programme→program, jewellery→jewelry
+
+apple-speech-live: expected 36/144 = 25.0%, misheard 13/156 = 8.3% in 9 places, spelling 9/15
+  misheard: nguyen→newgan grey→great -new -paragraph +postgress postgresql→ul json→jason deepl→dpl bug→book in→and +to tuist→us -new
+  spelling: grey→?, cheque→check, practise→practice, licence→license, color→colour, center→centre
+
+parakeet-live: expected 32/144 = 22.2%, misheard 5/156 = 3.2% in 4 places, spelling 9/15
+  misheard: nguyen→newgin <money>→$1,250 +postgres postgresql→ul tuist→2is
+  spelling: cheque→check, practise→practice, licence→license, color→colour, center→centre, programme→program
+
+parakeet-live+final: expected 35/144 = 24.3%, misheard 6/156 = 3.8% in 4 places, spelling 9/15
+  misheard: nguyen→newgin +postgres postgresql→ul deepl→depel +2 tuist→is
+  spelling: cheque→check, practise→practice, licence→license, color→colour, center→centre, programme→program
