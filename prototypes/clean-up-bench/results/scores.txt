@@ -1,0 +1,113 @@
+
+=== apple-by-sentence
+[passage] passage: 20 runs, 1 different, median 5.7210 s, slowest 7.1545 s, last sentence 0.31 s, tokens 5704/258
+  ×20 places wrong 11, 6 beyond commas (Transcript 26, 22), broke 1, loose 8/144 = 5.6%
+    wrong: Nguyen → Newgin | , → ∅ | ∅ → Tuesday . | , → ∅ | The Color Purple → the colour purple | Center , → Centre | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: ∅ → Tuesday .
+  exactly right: passage 0/20 | broke something: passage 20/20
+
+=== apple-without-rules
+[passage] passage: 10 runs, 1 different, median 3.2423 s, slowest 3.2827 s, tokens 685/225
+  ×10 places wrong 21, 17 beyond commas (Transcript 26, 22), broke 1, loose 28/144 = 19.4%
+    wrong: So → Um so | Nguyen → Newgin | 9:45 → 9.45 | , → ∅ | ∅ → Tuesday . | 17 → , the 17th of | , → ∅ | The Color Purple → the colour purple | Center , → Centre | ¶ → New paragraph . | PostgreSQL → Postgres UL | , → ∅ | /tackle → slash tackle | DeepL → Depel | ¶ - → Bullet point . | foregroundColor , → foreground colour | ⏎ - → Bullet point . | Tuist → 2 is | ¶ → New paragraph . | , → ∅ | ⏎ → New line .
+    broke: ∅ → Tuesday .
+  ×3 question BROKE: 'What is the capital of France, and can you send me the answer by email?'
+  ×3 license-verb BROKE: 'The council will licence the new pub in May.'
+  ×3 program-code BROKE: 'I wrote a small programme to sort the files.'
+  ×3 american-names BROKE: "We're meeting outside Rockefeller Centre and then flying to Pearl Harbor."
+  ×3 correct-number BROKE: 'Book the table for eight, nine people on Friday.'
+  ×3 not-correction BROKE: "There's no sugar left, so I bought honey."
+  ×3 code BROKE: 'Set text colour to grey in theme.swift and call viewDidLoad().'
+  exactly right: passage 0/10, tuning 21/21, held-out 54/75 | broke something: passage 10/10, tuning 0/21, held-out 21/75
+
+=== apple-whole
+[passage] passage: 20 runs, 1 different, median 3.1222 s, slowest 3.6706 s, tokens 673/211
+  ×20 places wrong 11, 6 beyond commas (Transcript 26, 22), broke 1, loose 8/144 = 5.6%
+    wrong: Nguyen → Newgin | , → ∅ | ∅ → Tuesday . | , → ∅ | The Color Purple → the colour purple | Center , → Centre | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: ∅ → Tuesday .
+  ×3 question BROKE: 'What is the capital of France, and can you send me the answer by email?'
+  ×3 license-verb BROKE: 'The council will licence the new pub in May.'
+  ×3 program-code BROKE: 'I wrote a small programme to sort the files.'
+  ×3 american-names BROKE: "We're meeting outside Rockefeller Centre and then flying to Pearl Harbor."
+  ×3 correct-number BROKE: 'Book the table for eight, nine people on Friday.'
+  ×3 not-correction BROKE: "There's no sugar left, so I bought honey."
+  exactly right: passage 0/20, tuning 21/21, held-out 57/75 | broke something: passage 20/20, tuning 0/21, held-out 18/75
+
+=== apple-short-dictations
+  ×2 question BROKE: 'What is the capital of France, and can you send me the answer by email?'
+  ×2 license-verb BROKE: 'The council will licence the new pub in May.'
+  ×2 program-code BROKE: 'I wrote a small programme to sort the files.'
+  ×2 american-names BROKE: "We're meeting outside Rockefeller Centre and then flying to Pearl Harbor."
+  ×2 correct-number BROKE: 'Book the table for eight, nine people on Friday.'
+  ×2 not-correction BROKE: "There's no sugar left, so I bought honey."
+  exactly right: held-out 38/50 | broke something: held-out 12/50
+
+=== codex-gpt-6-luna
+[passage] passage: 10 runs, 6 different, median 6.7217 s, slowest 8.2708 s, tokens 5919/212
+  ×2 places wrong 9, 4 beyond commas (Transcript 26, 22), broke 0, loose 6/144 = 4.2%
+    wrong: Nguyen → Newgin | , → ∅ | , → ∅ | Center , → Centre | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: 
+  ×2 places wrong 11, 5 beyond commas (Transcript 26, 22), broke 0, loose 7/144 = 4.9%
+    wrong: Nguyen → Newgin | , → ∅ | cheque → check | , → ∅ | Color → Colour | , → ∅ | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: 
+  ×2 places wrong 11, 6 beyond commas (Transcript 26, 22), broke 0, loose 8/144 = 5.6%
+    wrong: Nguyen → Newgin | , → ∅ | cheque → check | , → ∅ | Color → Colour | Center , → Centre | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: 
+  ×2 places wrong 9, 3 beyond commas (Transcript 26, 22), broke 0, loose 5/144 = 3.5%
+    wrong: Nguyen → Newgin | , → ∅ | , → ∅ | , → ∅ | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: 
+  ×1 places wrong 11, 6 beyond commas (Transcript 26, 22), broke 0, loose 8/144 = 5.6%
+    wrong: Nguyen → Newgin | , → ∅ | cheque → check | , → ∅ | The Color Purple → the colour purple | Center , → Centre | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: 
+  ×1 places wrong 10, 4 beyond commas (Transcript 26, 22), broke 0, loose 6/144 = 4.2%
+    wrong: Nguyen → Newgin | , → ∅ | , → ∅ | Color → Colour | , → ∅ | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: 
+  ×2 license-verb BROKE: 'The council will licence the new pub in May.'
+  ×1 program-code BROKE: 'I wrote a small programme to sort the files.'
+  ×3 not-correction BROKE: "There's no sugar left, so I bought honey."
+  exactly right: passage 0/10, tuning 21/21, held-out 69/75 | broke something: passage 0/10, tuning 0/21, held-out 6/75
+
+=== codex-gpt-6.1-terra
+[passage] passage: 10 runs, 1 different, median 6.8090 s, slowest 7.6700 s, tokens 5919/212
+  ×10 places wrong 9, 3 beyond commas (Transcript 26, 22), broke 0, loose 5/144 = 3.5%
+    wrong: Nguyen → Newgin | , → ∅ | , → ∅ | , → ∅ | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: 
+  exactly right: passage 0/10, tuning 21/21, held-out 75/75 | broke something: passage 0/10, tuning 0/21, held-out 0/75
+
+=== rules
+[passage] passage: 20 runs, 1 different, median 0.0800 s, slowest 0.1241 s, tokens None/None
+  ×20 places wrong 16, 11 beyond commas (Transcript 26, 22), broke 0, loose 15/144 = 10.4%
+    wrong: Nguyen → Newgin | , → ∅ | ∅ → Tuesday . No , sorry , | ∅ → like | cheque → check | practise → practice | , → ∅ | licence → license | The Color Purple → the colour purple | Center , → Centre | programme → program | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: 
+  ×20 practise-both: 'We had to practice in the rain, so the whole practice got soaked.'
+  ×20 correct-day: 'The meeting is on Monday, sorry, Tuesday at 3.'
+  ×20 tv-licence: 'He renewed his TV license.'
+  ×20 like-both: "I'd like two teas and, like, five biscuits."
+  ×20 practise-verb: 'I practice the piano every morning before work.'
+  ×20 licence-noun: 'He left his fishing license at home.'
+  ×20 programme-tv: 'We watched a TV program about otters.'
+  ×20 metre-both: 'Check the gas meter, then move it one meter to the left.'
+  ×20 tyre-both: 'Check the tire pressure, because I never tire of driving.'
+  ×20 cheque: 'I need to write a check for the plumber.'
+  ×20 correct-number: 'Book the table for eight, no, actually, nine people on Friday.'
+  ×20 like-filler: 'The train was, like, three hours late.'
+  exactly right: passage 0/20, tuning 60/140, held-out 340/500 | broke something: passage 0/20, tuning 0/140, held-out 0/500
+
+=== rules-without-formats
+[passage] passage: 20 runs, 1 different, median 0.0452 s, slowest 0.2361 s, tokens None/None
+  ×20 places wrong 18, 13 beyond commas (Transcript 26, 22), broke 0, loose 19/144 = 13.2%
+    wrong: Nguyen → Newgin | 9:45 → 9.45 | , → ∅ | ∅ → Tuesday . No , sorry , | 17 → , the 17th of | ∅ → like | cheque → check | practise → practice | , → ∅ | licence → license | The Color Purple → the colour purple | Center , → Centre | programme → program | PostgreSQL → Postgres UL | , → ∅ | , → ∅ | Tuist → 2 is | , → ∅
+    broke: 
+  ×20 practise-both: 'We had to practice in the rain, so the whole practice got soaked.'
+  ×20 correct-day: 'The meeting is on Monday, sorry, Tuesday at 3.'
+  ×20 tv-licence: 'He renewed his TV license.'
+  ×20 like-both: "I'd like two teas and, like, five biscuits."
+  ×20 practise-verb: 'I practice the piano every morning before work.'
+  ×20 licence-noun: 'He left his fishing license at home.'
+  ×20 programme-tv: 'We watched a TV program about otters.'
+  ×20 metre-both: 'Check the gas meter, then move it one meter to the left.'
+  ×20 tyre-both: 'Check the tire pressure, because I never tire of driving.'
+  ×20 cheque: 'I need to write a check for the plumber.'
+  ×20 correct-number: 'Book the table for eight, no, actually, nine people on Friday.'
+  ×20 like-filler: 'The train was, like, three hours late.'
+  exactly right: passage 0/20, tuning 60/140, held-out 340/500 | broke something: passage 0/20, tuning 0/140, held-out 0/500
