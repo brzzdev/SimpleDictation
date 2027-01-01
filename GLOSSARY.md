@@ -21,7 +21,7 @@ The user's own list of names and terms that a **Dictation** should get right.
 _Avoid_: Custom words, dictionary
 
 **Pill**:
-The small floating display shown during a **Dictation**.
+The small floating display that shows how a **Dictation** is going, or why one couldn't start.
 _Avoid_: HUD, indicator, overlay
 
 **Hold Shortcut**:
