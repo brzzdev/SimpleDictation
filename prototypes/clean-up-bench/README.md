@@ -7,6 +7,7 @@ CleanUpBench runs the Parakeet Transcript from the [speech bench](https://github
 - `prompt.txt` is the final prompt, the same as `prompts/g.txt`. The rest of `prompts/` are earlier tries.
 - `results/` holds every output and timing. `results/scores.txt` is the scorer's report.
 - `codex-*` results came through the Codex CLI on a ChatGPT subscription. They show quality only: Codex adds about 5,000 tokens of its own, and its timing isn't the API's.
+- `results/codex-running/` holds the delays from `app_server.py`, with one Codex process kept running and one request at a time.
 - `openai` mode calls the API directly. It was never run to completion, because the account had no credit.
 
 ```sh
@@ -17,6 +18,7 @@ $bench apple --limit 15 --set passage --runs 20 [--by-sentence] [--no-rules]
 $bench openai --key-file <file> --model gpt-6-luna --tier default --runs 20
 $bench codex --home <Codex home> --model gpt-6.1-terra --runs 3
 python3 score.py --brief results.jsonl
+python3 app_server.py <Codex home> gpt-6.1-terra 8
 ```
 
 The Codex home needs its own `config.toml` that points `model_instructions_file` at the prompt, with no `AGENTS.md`, or personal instructions reach the model. Put an empty folder named `empty` and the reply's `schema.json` beside it.
