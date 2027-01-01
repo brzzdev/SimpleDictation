@@ -1,0 +1,14 @@
+{
+  "originHash" : "e44dbf21e1cdee31276ddb05c3a61a52eba1962bf67976ca7d97697dab20a5b5",
+  "pins" : [
+    {
+      "identity" : "transcribe-cpp-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/Beingpax/Transcribe-cpp-swift",
+      "state" : {
+        "revision" : "b1cc5c80eb7409f29648baa72b9e785d06055810"
+      }
+    }
+  ],
+  "version" : 3
+}
