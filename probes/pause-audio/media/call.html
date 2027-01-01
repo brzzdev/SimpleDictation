@@ -1,0 +1,17 @@
+<title>call</title><h1>call</h1><audio id=remote autoplay></audio><pre id=log></pre>
+<button onclick=start()>Start call</button>
+<script>
+async function start() {
+  const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const context = new AudioContext(), tone = context.createOscillator(), out = context.createMediaStreamDestination();
+  tone.frequency.value = 880; tone.connect(out); tone.start();
+  const far = new RTCPeerConnection(), near = new RTCPeerConnection();
+  far.onicecandidate = e => near.addIceCandidate(e.candidate); near.onicecandidate = e => far.addIceCandidate(e.candidate);
+  near.ontrack = e => { remote.srcObject = e.streams[0]; log.textContent += 'remote audio\n' };
+  far.addTrack(out.stream.getTracks()[0], out.stream); near.addTrack(mic.getTracks()[0], mic);
+  await far.setLocalDescription(await far.createOffer()); await near.setRemoteDescription(far.localDescription);
+  await near.setLocalDescription(await near.createAnswer()); await far.setRemoteDescription(near.localDescription);
+}
+remote.onpause = () => log.textContent += 'paused\n'; remote.onplay = () => log.textContent += 'playing\n';
+if (location.hash == '#auto') start().catch(e => log.textContent += e);
+</script>

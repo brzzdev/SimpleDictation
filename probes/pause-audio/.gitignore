@@ -1,0 +1,5 @@
+build/
+logs/
+sandbox.entitlements
+media/*.wav
+media/*.m4a
