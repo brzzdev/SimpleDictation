@@ -13,7 +13,7 @@ The words the speech model heard in a **Dictation**, before anything changes the
 _Avoid_: Output, raw text, result
 
 **Rules**:
-The fixed changes made to every **Transcript**, such as British spelling and removing filler words, without a language model.
+The fixed steps every **Transcript** goes through, such as British spelling and removing filler words, without a language model.
 _Avoid_: Clean-Up, formatting, post-processing
 
 **Clean-Up**:
