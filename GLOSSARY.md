@@ -14,7 +14,7 @@ _Avoid_: Output, raw text, result
 
 **Rules**:
 The fixed changes made to every **Transcript**, such as British spelling and removing filler words, without a language model.
-_Avoid_: Clean-Up, post-processing, formatting
+_Avoid_: Clean-Up, formatting, post-processing
 
 **Clean-Up**:
 A language model tidying a **Transcript** without changing what it says.
