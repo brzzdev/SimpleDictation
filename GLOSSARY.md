@@ -12,6 +12,10 @@ _Avoid_: Recording, session, transcription
 The words the speech model heard in a **Dictation**, before anything changes them.
 _Avoid_: Output, raw text, result
 
+**Rules**:
+The fixed steps every **Transcript** goes through, such as British spelling and removing filler words, without a language model.
+_Avoid_: Clean-Up, formatting, post-processing
+
 **Clean-Up**:
 A language model tidying a **Transcript** without changing what it says.
 _Avoid_: Enhancement, post-processing, rewriting
