@@ -39,3 +39,7 @@ _Avoid_: Push-to-talk
 **Toggle Shortcut**:
 The shortcut that starts a **Dictation** when pressed, and ends the speaking when pressed again.
 _Avoid_: Hands-free mode, lock
+
+**Setup**:
+The window that gets the app ready for a **Dictation**, and shows what is still missing.
+_Avoid_: First run, onboarding, welcome
