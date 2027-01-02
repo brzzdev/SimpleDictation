@@ -1,5 +1,4 @@
 [tools]
-jq = "latest"
 just = "1.60.0"
 lefthook = "2.3.3"
 "npm:git-format-staged" = "latest"

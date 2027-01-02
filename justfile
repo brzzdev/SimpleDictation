@@ -28,7 +28,7 @@ ensure-generated:
 
 # Fetch every package the checks, the build, and the tests need
 resolve-packages:
-	swift package --scratch-path {{ swiftpm_scratch }} --force-resolved-versions resolve 2>&1 | Tools/strict-log.awk
+	swift package --force-resolved-versions resolve 2>&1 | Tools/strict-log.awk
 	just generate
 
 # Build the app, regenerating first so a changed signing team applies
@@ -121,9 +121,9 @@ format-staged: fetch-swiftformat-config
 
 # Check formatting, then run SwiftLint
 lint: fetch-swiftformat-config
-	swiftformat --lint . --base-config {{ swiftformat_base }}
+	swiftformat --lint . --base-config {{ swiftformat_base }} 2>&1 | Tools/strict-log.awk
 	@# An explicit `--config` makes a failed `parent_config` fetch fatal instead of a silent fallback.
-	swiftlint --strict --config .swiftlint.yml
+	swiftlint --strict --config .swiftlint.yml 2>&1 | Tools/strict-log.awk
 
 # Check the module layers and the package pins
 check:

@@ -14,6 +14,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
+  # The image's default is older, and a new default could add a warning.
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
   # The commit hook's tools.
   MISE_DISABLE_TOOLS: lefthook,npm:git-format-staged
   MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
@@ -37,6 +39,7 @@ jobs:
 
       # The empty helper drops the runner's keychain helper, which would save the token past this step.
       - name: Fetch Swift packages
+        id: fetch
         env:
           GIT_CONFIG_COUNT: 2
           GIT_CONFIG_KEY_0: credential.helper
@@ -52,7 +55,7 @@ jobs:
         run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
 
       - name: Check
-        if: '!cancelled()'
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
         run: just check
 
       - name: Lint
@@ -60,5 +63,5 @@ jobs:
         run: just lint
 
       - name: Build and test
-        if: '!cancelled()'
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
         run: just test

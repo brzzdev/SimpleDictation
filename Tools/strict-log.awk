@@ -8,6 +8,8 @@ function collectWarning() {
 	}
 }
 
+# Lets an offline commit lint with SwiftLint's cached config. CI has no cache, so there it's an error.
+/Unable to load remote config .* Using cached version as a fallback/ { print; next }
 # SwiftPM names a manifest it hasn't checked out yet `/Package.swift`.
 /(\/checkouts\/.*|\/Package\.swift:[0-9]+:[0-9]+): (error|note|warning): / { collectWarning(); print; quoting = 1; next }
 # A note on a declaration known only from its module, such as `Module.Type.member:3:15: note: `.

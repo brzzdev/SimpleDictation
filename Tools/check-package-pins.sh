@@ -3,7 +3,7 @@
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-scratch="${1:-.build}"
+scratch="$1"
 
 # Uncached, since SwiftPM reports a cached manifest's warnings only once.
 graph="$(
