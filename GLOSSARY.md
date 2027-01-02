@@ -9,7 +9,7 @@ One go at speaking, from starting until its text is inserted or copied, or until
 _Avoid_: Recording, session, transcription
 
 **Held Dictation**:
-A **Dictation** that failed or was cut off before its text was inserted or copied, with its audio kept until a retry works or the user deletes it.
+A **Dictation** stopped by a failure, quit, or crash before its text was inserted or copied, with its audio kept until a retry works or the user deletes it.
 _Avoid_: Failed dictation, pending dictation, saved recording
 
 **Transcript**:
