@@ -8,6 +8,10 @@ A native Mac app that turns speech into text in whatever app is in front, built 
 One go at speaking, from starting until its text is inserted or copied, or until it is cancelled.
 _Avoid_: Recording, session, transcription
 
+**Held Dictation**:
+A **Dictation** that stopped before its words became text, with its audio kept until a retry works or it is deleted.
+_Avoid_: Failed dictation, pending dictation, saved recording
+
 **Transcript**:
 The words the speech model heard in a **Dictation**, before anything changes them.
 _Avoid_: Output, raw text, result
