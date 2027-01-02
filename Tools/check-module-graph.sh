@@ -15,7 +15,6 @@ violations="$(swift package --manifest-cache local dump-package | jq -r --slurpf
 		else "unclassified"
 		end;
 
-	# What each layer may depend on.
 	{
 		app: ["base", "client", "feature", "root"],
 		base: [],

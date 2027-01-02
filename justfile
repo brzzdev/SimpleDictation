@@ -9,27 +9,26 @@ destination := "platform=macOS,arch=arm64"
 # Keep in step with Tuist.swift: both build only what the committed Package.resolved pins.
 package_flags := "-derivedDataPath " + derived_data + " -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile"
 scheme := "SimpleDictation"
-# SwiftPM's checkouts.
-scratch := ".build"
 # Repo-scoped, so checkouts of sibling repos on other config revisions never overwrite it mid-commit.
 swiftformat_base := "/tmp/swiftformat-base-SimpleDictation"
 swiftformat_url := "https://raw.githubusercontent.com/brzzdev/Configs/main/Swift/swiftformat"
+swiftpm_scratch := ".build"
 workspace := scheme + ".xcworkspace"
 
 # Generate the Xcode project from Project.swift
 generate:
-	tuist generate --no-open
+	tuist generate --no-open 2>&1 | Tools/strict-log.awk
 	@# Tuist leaves unchanged files alone, so the workspace's own date can't say when it was generated.
 	@touch {{ workspace }}
 
 # Generate when the workspace is missing or older than anything Tuist reads
 [private]
 ensure-generated:
-	[ -d {{ workspace }} ] && [ -z "$(find AppHost Package.resolved Package.swift Project.swift Tuist.swift *.xctestplan -newer {{ workspace }})" ] || just generate
+	[ -d {{ workspace }} ] && [ -z "$(find AppHost Package.resolved Package.swift Project.swift Tuist Tuist.swift *.xctestplan -newer {{ workspace }})" ] || just generate
 
 # Fetch every package the checks, the build, and the tests need
 resolve-packages:
-	swift package --scratch-path {{ scratch }} --force-resolved-versions resolve
+	swift package --scratch-path {{ swiftpm_scratch }} --force-resolved-versions resolve 2>&1 | Tools/strict-log.awk
 	just generate
 
 # Build the app, regenerating first so a changed signing team applies
@@ -40,32 +39,13 @@ build: generate
 test: ensure-generated
 	just xcodebuild-strict CODE_SIGNING_ALLOWED=NO test
 
-# Fails on any warning outside the dependencies, including those the compiler won't treat as errors.
-# A dependency's diagnostics lose the source they quote, since TCA 2 is private and CI logs aren't.
 # Drop `LM_SKIP_METADATA_EXTRACTION` when adding an App Intent, or the system never sees it.
 [positional-arguments]
 [private]
 xcodebuild-strict *args:
-	#!/usr/bin/env bash
-	set -euo pipefail
-
-	log="$(mktemp)"
-	trap 'rm -f "$log"' EXIT
 	xcodebuild -workspace {{ workspace }} -scheme {{ scheme }} -destination '{{ destination }}' \
 		{{ package_flags }} LM_SKIP_METADATA_EXTRACTION=YES "$@" 2>&1 \
-		| awk '
-			/\/SourcePackages\/checkouts\/.*: (error|note|warning): / { print; quoting = 1; next }
-			# A note on a declaration known only from its module, such as `Module.Type.member:3:15: note: `.
-			/^[A-Za-z_][A-Za-z0-9_]*\.[^ \/]*:[0-9]+:[0-9]+: / { print; quoting = 1; next }
-			quoting && /^([[:space:]]|[0-9]+ \|)/ { next }
-			{ quoting = 0; print }
-		' | tee "$log" | xcbeautify --quiet --is-ci
-
-	warnings="$(awk '/warning: / && !/\/SourcePackages\/checkouts\//' "$log" | sort -u)"
-	if [ -n "$warnings" ]; then
-		printf 'warnings:\n%s\n' "$warnings" >&2
-		exit 1
-	fi
+		| Tools/strict-log.awk | xcbeautify --quiet --is-ci
 
 # Build, sign, install, and open the app in /Applications
 install: generate
@@ -148,7 +128,7 @@ lint: fetch-swiftformat-config
 # Check the module layers and the package pins
 check:
 	Tools/check-module-graph.sh
-	Tools/check-package-pins.sh {{ scratch }}
+	Tools/check-package-pins.sh {{ swiftpm_scratch }}
 
 # Run everything CI checks and lints on the staged content
 [private]
@@ -164,7 +144,7 @@ check-staged:
 	# Shared, so an offline commit can lint with the cached config.
 	mkdir -p .swiftlint
 	ln -s "$PWD/.swiftlint" "$staged/.swiftlint"
-	just --justfile "$staged/justfile" --set scratch "$PWD/{{ scratch }}" check
+	just --justfile "$staged/justfile" --set swiftpm_scratch "$PWD/{{ swiftpm_scratch }}" check
 	just --justfile "$staged/justfile" lint
 
 # Install developer tools and the git hooks

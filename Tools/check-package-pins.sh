@@ -5,7 +5,13 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 scratch="${1:-.build}"
 
-graph="$(swift package --scratch-path "$scratch" --force-resolved-versions show-dependencies --format json)"
+# Uncached, since SwiftPM reports a cached manifest's warnings only once.
+graph="$(
+	{
+		swift package --manifest-cache none --scratch-path "$scratch" --force-resolved-versions \
+			show-dependencies --format json 2>&1 >&3 | Tools/strict-log.awk >&2
+	} 3>&1
+)"
 
 # SwiftPM accepts a pin that is missing or left over, so compare the packages themselves.
 if ! diff \
