@@ -1,5 +1,9 @@
 # SimpleDictation
 
+- Build and test through the `just` recipes (`just --list`)
+- Add modules and dependencies in `Package.swift`, and change the app target in `Project.swift`; Tuist generates the Xcode project
+- Run `just tools` in a new clone, and again when `lefthook.yml` changes its list of hooks
+
 ## Agent skills
 
 ### Issue tracker

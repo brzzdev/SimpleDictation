@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The image's default is older, and a new default could add a warning.
+  DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+  # The commit hook's tools.
+  MISE_DISABLE_TOOLS: lefthook,npm:git-format-staged
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+
+# TCA 2 is private and this repo is public: never upload or cache package checkouts, build folders, or
+# test result bundles.
+jobs:
+  test:
+    name: Test
+    runs-on: xcode-27
+    # A backstop for a hung xcodebuild, not a build budget.
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install tools
+        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+
+      # The empty helper drops the runner's keychain helper, which would save the token past this step.
+      - name: Fetch Swift packages
+        id: fetch
+        env:
+          GIT_CONFIG_COUNT: 2
+          GIT_CONFIG_KEY_0: credential.helper
+          GIT_CONFIG_VALUE_0: ""
+          GIT_CONFIG_KEY_1: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_1: '!f() { echo username=x-access-token; echo "password=$SPM_GITHUB_TOKEN"; }; f'
+          GIT_TERMINAL_PROMPT: 0
+          SPM_GITHUB_TOKEN: ${{ secrets.SPM_GITHUB_TOKEN }}
+        run: just resolve-packages
+
+      # Otherwise Xcode waits for someone to approve TCA 2's macros.
+      - name: Trust package macros
+        run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+
+      - name: Check
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
+        run: just check
+
+      - name: Lint
+        if: '!cancelled()'
+        run: just lint
+
+      - name: Build and test
+        if: ${{ !cancelled() && steps.fetch.outcome == 'success' }}
+        run: just test
