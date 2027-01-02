@@ -18,13 +18,6 @@ workspace := scheme + ".xcworkspace"
 # Generate the Xcode project from Project.swift
 generate:
 	tuist generate --no-open 2>&1 | Tools/strict-log.awk
-	@# Tuist leaves unchanged files alone, so the workspace's own date can't say when it was generated.
-	@touch {{ workspace }}
-
-# Generate when the workspace is missing or older than anything Tuist reads
-[private]
-ensure-generated:
-	[ -d {{ workspace }} ] && [ -z "$(find AppHost Package.resolved Package.swift Project.swift Tuist Tuist.swift *.xctestplan -newer {{ workspace }})" ] || just generate
 
 # Fetch every package the checks, the build, and the tests need
 resolve-packages:
@@ -36,7 +29,7 @@ build: generate
 	just xcodebuild-strict build
 
 # Build the app, and run the test plan (all package test targets)
-test: ensure-generated
+test: generate
 	just xcodebuild-strict CODE_SIGNING_ALLOWED=NO test
 
 # Drop `LM_SKIP_METADATA_EXTRACTION` when adding an App Intent, or the system never sees it.

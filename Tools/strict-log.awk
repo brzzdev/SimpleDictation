@@ -3,7 +3,7 @@
 # A dependency's diagnostics lose the source they quote, since TCA 2 is private and CI logs aren't.
 
 function collectWarning() {
-	if (/warning: / && !seen[$0]++) {
+	if (tolower($0) ~ /warning: / && !seen[$0]++) {
 		warnings = warnings $0 "\n"
 	}
 }

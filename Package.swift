@@ -37,8 +37,7 @@ let package = Package(
 )
 
 for target in package.targets {
-	target.swiftSettings = target.swiftSettings ?? []
-	target.swiftSettings?.append(contentsOf: [
+	target.swiftSettings = [
 		.enableUpcomingFeature("ExistentialAny"),
 		.enableUpcomingFeature("ImmutableWeakCaptures"),
 		.enableUpcomingFeature("InferIsolatedConformances"),
@@ -46,5 +45,5 @@ for target in package.targets {
 		.enableUpcomingFeature("MemberImportVisibility"),
 		.enableUpcomingFeature("NonisolatedNonsendingByDefault"),
 		.treatAllWarnings(as: .error),
-	])
+	]
 }
