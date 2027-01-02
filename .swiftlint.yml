@@ -1,0 +1,9 @@
+# Keep local overrides in this file: a referenced local config that goes missing is ignored.
+parent_config: https://raw.githubusercontent.com/brzzdev/Configs/main/Swift/swiftlint.yml
+
+deployment_target:
+  macOS_deployment_target: 27.0
+
+excluded:
+  - .build
+  - Derived

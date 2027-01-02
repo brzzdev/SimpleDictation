@@ -1,0 +1,24 @@
+{
+  "configurations" : [
+    {
+      "id" : "5B0E0D5E-7C0B-4E7C-9B39-6B7D1E0B7A32",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testExecutionOrdering" : "random"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:.",
+        "identifier" : "AppFeatureTests",
+        "name" : "AppFeatureTests"
+      }
+    }
+  ],
+  "version" : 1
+}

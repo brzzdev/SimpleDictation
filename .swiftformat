@@ -1,0 +1,2 @@
+# Overrides only: `just format` fetches the base rules from brzzdev/Configs.
+--exclude Derived

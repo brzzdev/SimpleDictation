@@ -1,0 +1,10 @@
+[tools]
+jq = "latest"
+just = "1.60.0"
+lefthook = "latest"
+"npm:git-format-staged" = "latest"
+swiftformat = "latest"
+swiftlint = "latest"
+# 4.221.0 warns that a test plan's SwiftPM test targets do not exist.
+tuist = "4.220.3"
+xcbeautify = "latest"

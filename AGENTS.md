@@ -1,5 +1,9 @@
 # SimpleDictation
 
+- Build and test through the `just` recipes (`just --list`)
+- Change the project in `Project.swift`; Tuist generates the Xcode project from it
+- Run `just tools` once in a new clone, for the tools and the git hooks
+
 ## Agent skills
 
 ### Issue tracker

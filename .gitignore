@@ -1,0 +1,16 @@
+# SwiftPM, plus the pinned DerivedData
+.build/
+.swiftpm/
+
+# Tuist-generated (regenerate with `just generate`)
+*.xcodeproj
+*.xcworkspace
+Derived/
+
+DerivedData/
+xcuserdata/
+
+.DS_Store
+
+# SwiftLint remote config cache
+.swiftlint/RemoteConfigCache
