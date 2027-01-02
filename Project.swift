@@ -1,4 +1,3 @@
-// swiftformat:disable acronyms
 import ProjectDescription
 
 let appName = "SimpleDictation"
@@ -6,7 +5,7 @@ let bundleID = "dev.brzz.SimpleDictation"
 // From the environment, so no personal team is committed.
 let developmentTeam = Environment.developmentTeam.getString(default: "")
 
-var signingSettings: SettingsDictionary = [
+let signingSettings: SettingsDictionary = [
 	"AD_HOC_CODE_SIGNING_ALLOWED": "NO",
 	// Blank, or Tuist's default makes actool warn about a missing AccentColor asset.
 	"ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "",
@@ -14,10 +13,8 @@ var signingSettings: SettingsDictionary = [
 	// Set too, or Tuist's ad-hoc default wins on macOS.
 	"CODE_SIGN_IDENTITY[sdk=macosx*]": "Developer ID Application",
 	"CODE_SIGN_STYLE": "Manual",
+	"DEVELOPMENT_TEAM": .string(developmentTeam),
 ]
-if !developmentTeam.isEmpty {
-	signingSettings["DEVELOPMENT_TEAM"] = .string(developmentTeam)
-}
 
 let project = Project(
 	name: appName,

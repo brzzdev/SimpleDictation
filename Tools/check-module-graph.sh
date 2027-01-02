@@ -18,7 +18,7 @@ violations="$(swift package --manifest-cache local dump-package | jq -r --slurpf
 	# What each layer may depend on.
 	{
 		app: ["base", "client", "feature", "root"],
-		base: ["base"],
+		base: [],
 		client: ["base"],
 		feature: ["base", "client"],
 		root: ["base", "client", "feature"],

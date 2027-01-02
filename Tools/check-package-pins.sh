@@ -5,18 +5,14 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 scratch="${1:-.build}"
 
-stale() {
-	printf '%s\n' "$1" "Package.resolved is stale: run \`swift package resolve\`, delete any leftover pin, and commit it." >&2
-	exit 1
-}
-
-graph="$(swift package --scratch-path "$scratch" --force-resolved-versions show-dependencies --format json)" \
-	|| stale "The pins don't satisfy Package.swift."
+graph="$(swift package --scratch-path "$scratch" --force-resolved-versions show-dependencies --format json)"
 
 # SwiftPM accepts a pin that is missing or left over, so compare the packages themselves.
-differences="$(diff \
+if ! diff \
 	<(jq -r '[.dependencies[] | recurse(.dependencies[]) | .identity] | unique[]' <<<"$graph") \
-	<(jq -r '[.pins[].identity] | unique[]' Package.resolved))" \
-	|| stale "$differences"
+	<(jq -r '[.pins[].identity] | unique[]' Package.resolved) >&2; then
+	echo "Package.resolved is stale: run \`swift package resolve\`, delete any leftover pin, and commit it." >&2
+	exit 1
+fi
 
 echo "package pins: ok"

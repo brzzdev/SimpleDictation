@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  # Only the commit hook uses these.
+  # The commit hook's tools.
   MISE_DISABLE_TOOLS: lefthook,npm:git-format-staged
   MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
 
@@ -35,8 +35,7 @@ jobs:
       - name: Install tools
         uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
 
-      # The token lives only in this step's environment, so no later step can use it. The empty helper
-      # drops the runner's keychain helper, which would save it.
+      # The empty helper drops the runner's keychain helper, which would save the token past this step.
       - name: Fetch Swift packages
         env:
           GIT_CONFIG_COUNT: 2
